@@ -1,0 +1,13 @@
+.DS_Store
+.Spotlight-V100/
+.fseventsd/
+System Volume Information/
+
+# OpenCore runtime logs and local backups
+opencore-*.txt
+EFI/OC/config.backup-*.plist
+*.backup-*.plist
+
+# Keep personal variants out of the public template
+EFI/OC/config.local.plist
+*.zip
