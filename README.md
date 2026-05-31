@@ -95,7 +95,16 @@ assign letter=O
 exit
 ```
 
-4. 按 OpenCore 官方安装指南使用 `macrecovery.py` 下载恢复镜像，得到 `BaseSystem.dmg` 和 `BaseSystem.chunklist`。
+4. 使用 `macrecovery.py` 下载 macOS 恢复镜像：
+   - 下载 [OpenCorePkg](https://github.com/acidanthera/OpenCorePkg)（点 `Code -> Download ZIP` 或 git clone）。
+   - 进入 `OpenCorePkg\Utilities\macrecovery` 目录。
+   - 执行以下命令下载 macOS Sequoia 恢复镜像：
+
+   ```bash
+   python macrecovery.py -b Mac-7BA5B2D9E42DDD94 -m 00000000000000000 download
+   ```
+
+   - 下载完成后你会得到 `BaseSystem.dmg` 和 `BaseSystem.chunklist` 两个文件。
 5. 在 U 盘根目录创建 `com.apple.recovery.boot` 文件夹，把 `BaseSystem.dmg` 和 `BaseSystem.chunklist` 放进去。
 6. 解压本项目 Release 里的 `EFI.zip`，把解压得到的 `EFI` 文件夹复制到 U 盘根目录。
 7. 最终确认路径是 `O:\EFI\BOOT\BOOTx64.efi`、`O:\EFI\OC\config.plist` 和 `O:\com.apple.recovery.boot\BaseSystem.dmg`。
